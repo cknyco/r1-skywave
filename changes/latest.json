@@ -1,23 +1,48 @@
 {
-  "added": 40,
+  "added": 39,
   "baseline": false,
   "byCountry": {
-    "BR": {
-      "added": 1,
-      "changed": 0,
-      "removed": 0
-    },
-    "CH": {
+    "AR": {
       "added": 2,
       "changed": 0,
       "removed": 0
     },
-    "FR": {
+    "BR": {
+      "added": 2,
+      "changed": 0,
+      "removed": 0
+    },
+    "CO": {
       "added": 1,
       "changed": 0,
       "removed": 0
     },
-    "GR": {
+    "DE": {
+      "added": 3,
+      "changed": 0,
+      "removed": 0
+    },
+    "DK": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "ES": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "FR": {
+      "added": 3,
+      "changed": 0,
+      "removed": 0
+    },
+    "GB": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "HN": {
       "added": 2,
       "changed": 0,
       "removed": 0
@@ -27,13 +52,18 @@
       "changed": 0,
       "removed": 0
     },
-    "KR": {
-      "added": 3,
+    "IT": {
+      "added": 2,
       "changed": 0,
       "removed": 0
     },
-    "NI": {
+    "LU": {
       "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "MX": {
+      "added": 2,
       "changed": 0,
       "removed": 0
     },
@@ -42,30 +72,40 @@
       "changed": 0,
       "removed": 0
     },
-    "PL": {
+    "PY": {
       "added": 1,
       "changed": 0,
       "removed": 0
     },
-    "SK": {
+    "RS": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "RU": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+    },
+    "TR": {
       "added": 1,
       "changed": 0,
       "removed": 0
     },
     "US": {
-      "added": 20,
+      "added": 10,
       "changed": 0,
       "removed": 0
     },
-    "VE": {
-      "added": 5,
+    "UY": {
+      "added": 1,
       "changed": 0,
       "removed": 0
     }
   },
   "changed": 0,
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "removed": 0,
-  "total": 19585,
+  "total": 19624,
   "v": 1
 }
