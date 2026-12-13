@@ -1,101 +1,86 @@
 {
-  "added": 163,
+  "added": 109,
   "baseline": false,
   "byCountry": {
     "AE": {
-      "added": 13,
+      "added": 10,
       "changed": 0,
-      "removed": 26
+      "removed": 40
     },
     "AL": {
-      "added": 2,
+      "added": 1,
       "changed": 0,
-      "removed": 23
+      "removed": 14
     },
     "AO": {
       "added": 0,
       "changed": 0,
-      "removed": 8
+      "removed": 6
     },
     "AR": {
-      "added": 32,
+      "added": 27,
       "changed": 0,
-      "removed": 4
+      "removed": 2
     },
     "AT": {
       "added": 0,
       "changed": 0,
-      "removed": 7
-    },
-    "AU": {
-      "added": 0,
-      "changed": 0,
-      "removed": 5
+      "removed": 8
     },
     "AZ": {
       "added": 0,
       "changed": 0,
-      "removed": 1
-    },
-    "BA": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
+      "removed": 3
     },
     "BE": {
-      "added": 3,
-      "changed": 0,
-      "removed": 2
-    },
-    "BG": {
       "added": 1,
       "changed": 0,
-      "removed": 0
-    },
-    "BO": {
-      "added": 2,
-      "changed": 0,
-      "removed": 1
+      "removed": 3
     },
     "BR": {
-      "added": 13,
+      "added": 3,
       "changed": 0,
       "removed": 7
     },
     "CA": {
       "added": 1,
       "changed": 0,
-      "removed": 11
+      "removed": 6
     },
     "CH": {
       "added": 1,
       "changed": 0,
-      "removed": 2
+      "removed": 1
     },
     "CI": {
       "added": 0,
       "changed": 0,
-      "removed": 6
+      "removed": 4
     },
     "CL": {
       "added": 0,
       "changed": 0,
-      "removed": 12
+      "removed": 9
     },
     "CM": {
       "added": 0,
       "changed": 0,
-      "removed": 18
+      "removed": 16
     },
     "CN": {
-      "added": 4,
+      "added": 2,
       "changed": 0,
-      "removed": 48
+      "removed": 26
     },
     "CO": {
-      "added": 4,
+      "added": 2,
       "changed": 0,
-      "removed": 61
+      "removed": 57
+    },
+    "CU": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
     },
     "CY": {
       "added": 0,
@@ -103,21 +88,16 @@
       "removed": 1
     },
     "CZ": {
-      "added": 1,
-      "changed": 0,
-      "removed": 1
-    },
-    "DE": {
-      "added": 1,
-      "changed": 0,
-      "removed": 8
-    },
-    "DK": {
       "added": 0,
       "changed": 0,
-      "removed": 1
+      "removed": 3
     },
-    "DM": {
+    "DE": {
+      "added": 0,
+      "changed": 0,
+      "removed": 7
+    },
+    "DK": {
       "added": 0,
       "changed": 0,
       "removed": 1
@@ -125,77 +105,97 @@
     "DO": {
       "added": 0,
       "changed": 0,
-      "removed": 1
-    },
-    "EC": {
-      "added": 0,
-      "changed": 0,
-      "removed": 5
+      "removed": 2
     },
     "EG": {
       "added": 0,
       "changed": 0,
-      "removed": 5
+      "removed": 10
     },
     "ES": {
-      "added": 9,
+      "added": 6,
       "changed": 0,
-      "removed": 19
+      "removed": 23
     },
     "FI": {
-      "added": 0,
+      "added": 2,
       "changed": 0,
       "removed": 1
     },
     "FR": {
-      "added": 2,
+      "added": 1,
       "changed": 0,
       "removed": 5
     },
     "GB": {
-      "added": 4,
+      "added": 5,
       "changed": 0,
-      "removed": 20
+      "removed": 12
+    },
+    "GD": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
+    },
+    "GE": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
     },
     "GH": {
       "added": 0,
       "changed": 0,
-      "removed": 2
+      "removed": 1
     },
     "GR": {
-      "added": 15,
+      "added": 1,
       "changed": 0,
-      "removed": 201
+      "removed": 147
     },
     "GT": {
       "added": 0,
       "changed": 0,
       "removed": 1
     },
-    "HK": {
+    "GY": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
+    },
+    "HN": {
       "added": 0,
       "changed": 0,
       "removed": 1
     },
     "HR": {
-      "added": 2,
+      "added": 1,
       "changed": 0,
-      "removed": 6
+      "removed": 1
     },
     "HT": {
       "added": 0,
       "changed": 0,
-      "removed": 6
+      "removed": 2
+    },
+    "HU": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
     },
     "ID": {
       "added": 0,
       "changed": 0,
       "removed": 9
     },
+    "IE": {
+      "added": 2,
+      "changed": 0,
+      "removed": 0
+    },
     "IL": {
       "added": 0,
       "changed": 0,
-      "removed": 3
+      "removed": 1
     },
     "IN": {
       "added": 0,
@@ -203,17 +203,17 @@
       "removed": 1
     },
     "IT": {
-      "added": 5,
+      "added": 1,
       "changed": 0,
       "removed": 1
     },
     "JO": {
       "added": 0,
       "changed": 0,
-      "removed": 1
+      "removed": 6
     },
     "JP": {
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "removed": 1
     },
@@ -222,50 +222,40 @@
       "changed": 0,
       "removed": 3
     },
-    "KG": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
-    },
-    "KH": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
-    },
-    "KP": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
-    },
     "KR": {
       "added": 0,
       "changed": 0,
-      "removed": 2
+      "removed": 3
+    },
+    "KZ": {
+      "added": 1,
+      "changed": 0,
+      "removed": 1
     },
     "LB": {
       "added": 0,
       "changed": 0,
-      "removed": 14
+      "removed": 7
     },
-    "LY": {
-      "added": 0,
+    "LU": {
+      "added": 1,
       "changed": 0,
-      "removed": 1
+      "removed": 0
     },
-    "MA": {
-      "added": 0,
+    "LV": {
+      "added": 1,
       "changed": 0,
-      "removed": 1
+      "removed": 0
     },
-    "MG": {
+    "MW": {
       "added": 1,
       "changed": 0,
       "removed": 0
     },
     "MX": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
-      "removed": 7
+      "removed": 5
     },
     "MZ": {
       "added": 0,
@@ -273,24 +263,34 @@
       "removed": 1
     },
     "NG": {
-      "added": 1,
-      "changed": 0,
-      "removed": 0
-    },
-    "NL": {
       "added": 0,
       "changed": 0,
-      "removed": 13
+      "removed": 1
+    },
+    "NL": {
+      "added": 3,
+      "changed": 0,
+      "removed": 5
+    },
+    "NP": {
+      "added": 0,
+      "changed": 0,
+      "removed": 2
     },
     "NZ": {
-      "added": 2,
+      "added": 0,
+      "changed": 0,
+      "removed": 5
+    },
+    "OM": {
+      "added": 0,
       "changed": 0,
       "removed": 2
     },
     "PE": {
-      "added": 3,
+      "added": 4,
       "changed": 0,
-      "removed": 1
+      "removed": 3
     },
     "PH": {
       "added": 0,
@@ -298,94 +298,79 @@
       "removed": 3
     },
     "PL": {
-      "added": 5,
+      "added": 2,
       "changed": 0,
-      "removed": 14
+      "removed": 8
     },
-    "RO": {
-      "added": 9,
-      "changed": 0,
-      "removed": 18
-    },
-    "RS": {
+    "PT": {
       "added": 0,
       "changed": 0,
-      "removed": 1
+      "removed": 2
     },
-    "RU": {
-      "added": 6,
-      "changed": 0,
-      "removed": 30
-    },
-    "RW": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
-    },
-    "SA": {
-      "added": 0,
-      "changed": 0,
-      "removed": 4
-    },
-    "SD": {
-      "added": 0,
-      "changed": 0,
-      "removed": 1
-    },
-    "SE": {
-      "added": 1,
-      "changed": 0,
-      "removed": 5
-    },
-    "SI": {
+    "PY": {
       "added": 1,
       "changed": 0,
       "removed": 0
     },
-    "SK": {
+    "QA": {
+      "added": 0,
+      "changed": 0,
+      "removed": 2
+    },
+    "RE": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
+    },
+    "RO": {
+      "added": 3,
+      "changed": 0,
+      "removed": 16
+    },
+    "RS": {
+      "added": 0,
+      "changed": 0,
+      "removed": 4
+    },
+    "RU": {
+      "added": 7,
+      "changed": 0,
+      "removed": 22
+    },
+    "SE": {
       "added": 0,
       "changed": 0,
       "removed": 1
     },
     "SY": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "removed": 1
     },
     "TH": {
-      "added": 2,
-      "changed": 1,
-      "removed": 6
+      "added": 0,
+      "changed": 0,
+      "removed": 10
     },
     "TR": {
       "added": 6,
       "changed": 0,
-      "removed": 2
-    },
-    "UA": {
-      "added": 1,
-      "changed": 0,
-      "removed": 4
-    },
-    "US": {
-      "added": 8,
-      "changed": 0,
-      "removed": 26
-    },
-    "UY": {
-      "added": 1,
-      "changed": 0,
       "removed": 0
     },
-    "VC": {
-      "added": 0,
+    "UA": {
+      "added": 2,
       "changed": 0,
       "removed": 1
+    },
+    "US": {
+      "added": 7,
+      "changed": 0,
+      "removed": 16
     },
     "VE": {
       "added": 0,
       "changed": 0,
-      "removed": 2
+      "removed": 1
     },
     "VN": {
       "added": 0,
@@ -395,22 +380,17 @@
     "ZA": {
       "added": 0,
       "changed": 0,
-      "removed": 2
+      "removed": 3
     },
     "ZM": {
       "added": 0,
       "changed": 0,
-      "removed": 14
-    },
-    "ZW": {
-      "added": 0,
-      "changed": 0,
-      "removed": 4
+      "removed": 9
     }
   },
-  "changed": 1,
-  "date": "2026-12-12",
-  "removed": 734,
-  "total": 19126,
+  "changed": 0,
+  "date": "2026-12-13",
+  "removed": 583,
+  "total": 18652,
   "v": 1
 }
