@@ -1,9 +1,9 @@
 {
-  "added": 90,
+  "added": 112,
   "baseline": false,
   "byCountry": {
     "AR": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "removed": 2
     },
@@ -18,7 +18,7 @@
       "removed": 1
     },
     "BE": {
-      "added": 1,
+      "added": 2,
       "changed": 0,
       "removed": 1
     },
@@ -28,7 +28,7 @@
       "removed": 1
     },
     "BR": {
-      "added": 2,
+      "added": 3,
       "changed": 0,
       "removed": 5
     },
@@ -67,10 +67,15 @@
       "changed": 0,
       "removed": 0
     },
+    "EE": {
+      "added": 2,
+      "changed": 0,
+      "removed": 0
+    },
     "ES": {
       "added": 10,
       "changed": 0,
-      "removed": 11
+      "removed": 8
     },
     "FI": {
       "added": 1,
@@ -78,9 +83,9 @@
       "removed": 1
     },
     "FR": {
-      "added": 1,
+      "added": 5,
       "changed": 0,
-      "removed": 0
+      "removed": 2
     },
     "GB": {
       "added": 1,
@@ -98,14 +103,24 @@
       "removed": 1
     },
     "HU": {
-      "added": 0,
+      "added": 1,
+      "changed": 0,
+      "removed": 1
+    },
+    "ID": {
+      "added": 1,
       "changed": 0,
       "removed": 1
     },
     "IN": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "removed": 1
+    },
+    "IR": {
+      "added": 0,
+      "changed": 0,
+      "removed": 2
     },
     "IT": {
       "added": 1,
@@ -143,17 +158,22 @@
       "removed": 0
     },
     "MX": {
-      "added": 0,
+      "added": 2,
       "changed": 0,
       "removed": 7
     },
     "MZ": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "removed": 1
     },
     "NL": {
-      "added": 3,
+      "added": 4,
+      "changed": 0,
+      "removed": 0
+    },
+    "OM": {
+      "added": 1,
       "changed": 0,
       "removed": 0
     },
@@ -170,7 +190,7 @@
     "PT": {
       "added": 20,
       "changed": 0,
-      "removed": 1
+      "removed": 0
     },
     "PY": {
       "added": 0,
@@ -183,7 +203,7 @@
       "removed": 4
     },
     "RS": {
-      "added": 1,
+      "added": 2,
       "changed": 0,
       "removed": 0
     },
@@ -193,7 +213,7 @@
       "removed": 1
     },
     "SK": {
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "removed": 1
     },
@@ -208,7 +228,7 @@
       "removed": 0
     },
     "TR": {
-      "added": 1,
+      "added": 2,
       "changed": 0,
       "removed": 8
     },
@@ -228,9 +248,9 @@
       "removed": 3
     },
     "US": {
-      "added": 9,
+      "added": 11,
       "changed": 0,
-      "removed": 12
+      "removed": 11
     },
     "UY": {
       "added": 0,
@@ -246,6 +266,6 @@
   "changed": 0,
   "date": "2027-01-02",
   "removed": 94,
-  "total": 19246,
+  "total": 19268,
   "v": 1
 }
