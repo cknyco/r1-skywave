@@ -1,11 +1,8 @@
-import {
-  ABOUT, ABOUT_HINT, ABOUT_TITLE, DIAG_EMPTY, DIAG_TITLE, HINT, WHEEL_EMPTY, WHEEL_TITLE, type ListView, type StripModel,
-} from '../app/logic';
-import { VOLUME_SHOW_MS } from '../config';
+import { ABOUT, type Row, type Sheet, type StripModel } from '../app/logic';
 
-const byId = (id: string) => document.getElementById(id) as HTMLElement;
+const byId = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 
-function div(parent: HTMLElement, cls: string, text = '', tag = 'div'): HTMLElement {
+function el(parent: Element, tag: string, cls: string, text = ''): HTMLElement {
   const d = document.createElement(tag);
   d.className = cls;
   d.textContent = text;
@@ -13,69 +10,49 @@ function div(parent: HTMLElement, cls: string, text = '', tag = 'div'): HTMLElem
   return d;
 }
 
-/**
- * A tap: pointerdown and pointerup on `el`, less than 10 px apart. A drag that starts on the map and ends here is
- * not one (touch pointers stay captured by the map anyway; a mouse would not be). Never calls preventDefault().
- */
-export function onTap(el: HTMLElement, fn: (e: PointerEvent) => void): void {
-  let down: { x: number; y: number } | null = null;
-  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
-  el.addEventListener('pointercancel', () => { down = null; });
-  el.addEventListener('pointerup', e => {
-    const d = down;
-    down = null;
-    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) fn(e);
-  });
+function use(svg: Element, icon: string): void { svg.querySelector('use')!.setAttribute('href', `#i-${icon}`); }
+
+/** What the user can ask for. */
+export interface Actions {
+  sheet(s: Sheet | null): void;   // open it (the same one again: close it), or close what is open
+  query(text: string): void;
+  go(): void;                     // the search's Enter
+  pick(id: string): void;         // a row
+  like(id: string): void;         // a row's ♥
+  toggle(): void;
+  step(dir: 1 | -1): void;
+  heart(): void;                  // the player's ♥
 }
 
 /**
- * The app's DOM in index.html's #app: the map canvas and ring, the status line and tile attribution, the zoom buttons,
- * the ★ and ♥ buttons of the worldwide lists, the ✈ and ⓘ buttons (Rulings 49, 50), the volume bar, the bottom strip,
- * the station list, the About screen with the voice log and the "Tap to tune in" gate. Text goes in via textContent
- * only: station names and transcripts are third-party data.
+ * The app's DOM in index.html's #app: the map canvases and the ring, the search bar with the ★ ♥ ⓘ buttons, the player,
+ * the sheet that covers the map with a list or About, and the "Tap to tune in" gate. Text goes in via textContent only:
+ * station names are third-party data.
  */
 export class AppScreen {
-  readonly canvas = byId('map') as HTMLCanvasElement;
-  readonly glCanvas = byId('globe') as HTMLCanvasElement;   // the WebGL globe's, over the map and shown only while it draws
+  readonly canvas = byId<HTMLCanvasElement>('map');
+  readonly glCanvas = byId<HTMLCanvasElement>('globe');   // the WebGL globe's, over the map and shown only while it draws
   private app = byId('app');
   private ring = byId('ring');
-  private status = byId('status');
   private attr = byId('attr');
-  private strip = byId('strip');
-  private name = this.strip.querySelector('.name') as HTMLElement;
-  private where = this.strip.querySelector('.where') as HTMLElement;
-  private list = byId('list');
-  private title = this.list.querySelector('.title') as HTMLElement;
-  private rows = this.list.querySelector('.rows') as HTMLElement;
-  private listHint = this.list.querySelector('.hint') as HTMLElement;
-  private about = byId('about');
-  private diag: HTMLElement;
+  private name = document.querySelector('#now .name') as HTMLElement;
+  private where = document.querySelector('#now .where') as HTMLElement;
+  private play = byId('bplay');
+  private heart = byId<HTMLButtonElement>('bheart');
+  private q = byId<HTMLInputElement>('q');
+  private sheet = byId('sheet');
+  private title = this.sheet.querySelector('h1') as HTMLElement;
+  private rows = this.sheet.querySelector('.rows') as HTMLElement;
+  private about = this.sheet.querySelector('.about') as HTMLElement;
+  private tech: HTMLElement;
   private gate = byId('gate');
-  private fly = byId('bfly');
-  private vol = byId('vol');
-  private volFill = this.vol.querySelector('.fill') as HTMLElement;
-  private volPct = this.vol.querySelector('.pct') as HTMLElement;
-  private volNote = this.vol.querySelector('.note') as HTMLElement;
-  private volTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    const hint = this.gate.querySelector('.hint') as HTMLElement;
-    const plane = this.fly.querySelector('svg') as SVGElement;
-    hint.replaceChildren();
-    for (const text of HINT) {   // a ✈ in a hint is the button's own icon: a text ✈ can be a colour emoji on Android
-      const line = div(hint, 'line');
-      text.split('✈').forEach((part, k) => {
-        if (k) line.appendChild(plane.cloneNode(true));
-        line.appendChild(document.createTextNode(part));
-      });
-    }
-    div(this.about, 'title', ABOUT_TITLE);
-    for (const line of ABOUT) div(this.about, '', line, 'p');
-    div(this.about, 'hint', ABOUT_HINT, 'p');
-    this.diag = div(this.about, 'diag');
+    for (const line of ABOUT) el(this.about, 'p', '', line);
+    this.tech = el(this.about, 'p', 'tech');
   }
 
-  /** Sizes #app, which MapView measures when it is created (Ruling 19: never a fixed 282). */
+  /** Sizes #app, which MapView measures when it is created. */
   fit(w: number, h: number): void {
     this.app.style.width = `${w}px`;
     this.app.style.height = `${h}px`;
@@ -83,127 +60,97 @@ export class AppScreen {
 
   /** Runs `fn` once, on the first tap on the gate, inside that tap's user activation. */
   onGate(fn: () => void): void {
-    this.gate.addEventListener('pointerup', () => { this.gate.hidden = true; fn(); }, { once: true });
+    this.gate.addEventListener('click', () => { this.gate.hidden = true; fn(); }, { once: true });
   }
 
-  /** Whether the "Tap to tune in" gate still covers the app. */
-  gateOpen(): boolean { return !this.gate.hidden; }
-  closeGate(): void { this.gate.hidden = true; }
-
-  /**
-   * The WebView refused a side click's play() at the gate: the button pulses twice (larger, its border white) to ask
-   * for the tap. Web Animations, not a CSS class, so every side click starts it again.
-   */
-  pulseGate(): void {
-    byId('start').animate(
-      [{ transform: 'scale(1)' }, { transform: 'scale(1.08)', borderColor: '#fff' }, { transform: 'scale(1)' }],
-      { duration: 450, iterations: 2 },
-    );
-  }
-
-  /** Ruling 38: before the tap, offer to resume the station remembered from last time instead of the default label. */
-  setGateLabel(primary: string, stationName?: string): void {
+  /** Offers to resume the station remembered from last time instead of the default label. */
+  offerResume(station: string): void {
     const btn = byId('start');
-    btn.textContent = primary;
-    if (!stationName) return;
-    btn.appendChild(document.createElement('br'));
-    const line = document.createElement('span');
-    line.className = 'resume-station';
-    line.textContent = stationName;
-    btn.appendChild(line);
+    btn.textContent = 'Tap to resume';
+    el(btn, 'span', 'resume-station', station);
   }
 
-  onStripTap(fn: () => void): void { onTap(this.strip, () => fn()); }
-  onListTap(fn: () => void): void { onTap(this.list, () => fn()); }
-  onAboutTap(fn: () => void): void { onTap(this.about, () => fn()); }
-  onZoom(fn: (dz: number) => void): void {
-    onTap(byId('zin'), () => fn(1));
-    onTap(byId('zout'), () => fn(-1));
-  }
-  /** The ★ (new stations worldwide, Ruling 45) and ♥ (my favourites, Ruling 47) map buttons. */
-  onWorldLists(news: () => void, favs: () => void): void {
-    onTap(byId('bnew'), () => news());
-    onTap(byId('bfav'), () => favs());
-  }
-
-  /** The ✈ button (Ruling 49): fly mode on, or off when it is lit. */
-  onFly(fn: () => void): void { onTap(this.fly, () => fn()); }
-  /** The ⓘ button (Ruling 50): About, with one tap. */
-  onInfo(fn: () => void): void { onTap(byId('binfo'), () => fn()); }
-
-  /** Lights the ✈ button (amber, like live) while the wheel flies between places. */
-  setFly(on: boolean): void {
-    this.fly.classList.toggle('on', on);
-    this.fly.setAttribute('aria-pressed', String(on));
-  }
-
-  /** Shows the volume bar for VOLUME_SHOW_MS after each change (Ruling 49). */
-  showVolume(v: { fill: number; text: string; note: string }): void {
-    this.volFill.style.width = `${v.fill}%`;
-    this.volPct.textContent = v.text;
-    this.volNote.textContent = v.note;
-    this.vol.hidden = false;
-    clearTimeout(this.volTimer);
-    this.volTimer = setTimeout(() => { this.vol.hidden = true; }, VOLUME_SHOW_MS);
+  bind(a: Actions): void {
+    const on = (id: string, fn: () => void) => byId(id).addEventListener('click', e => {
+      if (e.detail) (e.currentTarget as HTMLElement).blur();   // a mouse click: the space bar stays play/stop
+      fn();
+    });
+    on('bnew', () => a.sheet('new'));
+    on('bfav', () => a.sheet('favs'));
+    on('binfo', () => a.sheet('about'));
+    on('bclose', () => a.sheet(null));
+    on('now', () => a.sheet('place'));
+    on('blist', () => a.sheet('place'));
+    on('bprev', () => a.step(-1));
+    on('bnext', () => a.step(1));
+    on('bplay', a.toggle);
+    on('bheart', a.heart);
+    this.q.addEventListener('focus', () => a.sheet('search'));
+    this.q.addEventListener('input', () => a.query(this.q.value));
+    byId('top').addEventListener('submit', e => { e.preventDefault(); a.go(); });
+    this.rows.addEventListener('click', e => {
+      const b = (e.target as Element).closest('button');
+      const id = b?.parentElement?.dataset.id;
+      if (id === undefined) return;
+      if (b!.classList.contains('like')) a.like(id); else a.pick(id);
+    });
   }
 
-  render(m: StripModel): void {
-    this.status.textContent = m.status;
+  render(m: StripModel, on: boolean, fav: boolean | null): void {
     this.name.textContent = m.name;
     this.name.classList.toggle('live', m.live);
     this.where.textContent = m.where;
     this.ring.className = m.ring;
+    use(this.play, on ? 'stop' : 'play');
+    this.play.setAttribute('aria-label', on ? 'Stop' : 'Play');
+    this.heart.disabled = fav === null;
+    this.heart.setAttribute('aria-pressed', String(!!fav));
   }
 
-  /** The tile attribution (8 px, top right) while tiles show; '' while the globe does. */
+  /** The tile attribution while tiles show; '' while the globe does. */
   setAttribution(text: string): void {
     if (this.attr.textContent === text && this.attr.hidden === !text) return;
     this.attr.textContent = text;
     this.attr.hidden = !text;
   }
 
-  showList(v: ListView | null): void {
-    this.list.hidden = !v;
-    if (!v) return;
-    this.title.textContent = v.title;
-    this.listHint.textContent = v.hint;
-    if (!v.rows.length) {
-      this.rows.replaceChildren();
-      for (const line of v.empty) div(this.rows, 'empty', line);
-      return;
-    }
-    this.rows.replaceChildren(...v.rows.map(r => {
-      const d = document.createElement('div');
-      d.className = 'row' + (r.head ? ' head' : '') + (r.sel ? ' sel' : '');
-      d.dataset.i = String(r.i);
-      d.textContent = (r.fav ? '♥ ' : '') + r.name;
-      return d;
-    }));
-  }
-
-  /**
-   * Opens the About screen at its top with the globe line (the renderer the map uses, and why) and the voice log
-   * (Ruling 44), oldest line first; or closes it.
-   */
-  showAbout(open: boolean, diag: string[] = [], globe?: string, wheel: string[] = []): void {
-    this.about.hidden = !open;
-    if (!open) return;
-    this.diag.replaceChildren();
-    if (globe) div(this.diag, '', globe, 'p');
-    div(this.diag, 'dhead', WHEEL_TITLE, 'p');   // 2026-10-18: what ✈ and the wheel did on the device
-    for (const line of wheel.length ? wheel : [WHEEL_EMPTY]) div(this.diag, '', line, 'p');
-    div(this.diag, 'dhead', DIAG_TITLE, 'p');
-    for (const line of diag.length ? diag : [DIAG_EMPTY]) div(this.diag, '', line, 'p');
+  /** Opens a sheet at its top, or closes it (and with it the search's keyboard). */
+  openSheet(s: Sheet | null): void {
+    this.sheet.hidden = !s;
+    if (s) this.app.dataset.sheet = s; else delete this.app.dataset.sheet;
+    if (s !== 'search') { this.q.value = ''; this.q.blur(); }
+    this.rows.hidden = s === 'about';
+    this.about.hidden = s !== 'about';
+    this.rows.replaceChildren();
+    this.title.textContent = '';
     this.about.scrollTop = 0;
   }
 
-  /** The wheel scrolls the About screen (to reach the voice log); dir 1 is down. */
-  scrollAbout(dir: number): void {
-    this.about.scrollTop += dir * 60;
+  /** Fills the open sheet's list, keeping its scroll position; `empty` stands for no rows. */
+  showRows(title: string, rows: Row[], empty: string): void {
+    const top = this.rows.scrollTop;
+    this.title.textContent = title;
+    this.rows.replaceChildren();
+    for (const r of rows) {
+      const d = el(this.rows, 'div', r.on ? 'row on' : 'row');
+      d.dataset.id = r.id;
+      const pick = el(d, 'button', 'pick');
+      el(pick, 'span', 'n', r.name);
+      if (r.sub) el(pick, 'span', 's', r.sub);
+      if (r.fav === null) continue;
+      const like = el(d, 'button', 'like');
+      like.setAttribute('aria-label', 'Favourite');
+      like.setAttribute('aria-pressed', String(r.fav));
+      like.appendChild(this.heart.querySelector('svg')!.cloneNode(true));
+    }
+    if (!rows.length && empty) el(this.rows, 'div', 'empty', empty);
+    this.rows.scrollTop = top;
   }
 
+  /** About's last line: the renderer the map uses, and why. */
+  showTech(line: string): void { this.title.textContent = 'Skywave'; this.tech.textContent = line; }
+
   fail(message: string): void {
-    this.status.textContent = 'error';
     this.name.textContent = 'no data';
     this.where.textContent = message;
   }

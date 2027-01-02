@@ -13,7 +13,6 @@
     "changelog": "tsx scripts/changelog.ts",
     "texture": "node scripts/fetch-texture.mjs",
     "cities": "tsx scripts/make-cities.ts",
-    "qr": "node scripts/make-qr.mjs",
     "e2e": "playwright test",
     "white-check": "tsx scripts/white-check.ts",
     "budgets": "node scripts/check-budgets.mjs"
@@ -22,8 +21,6 @@
     "@playwright/test": "^1.55.0",
     "@types/node": "^24.0.0",
     "esbuild": "^0.25.0",
-    "qrcode": "^1.5.4",
-    "qrcode-generator": "1.4.4",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Places, StationRow } from '../../src/data/store';
 import {
-  favIds, favOf, favsDoc, loadFavs, removeFav, resolveFavs, toggleFav, unresolved, worldLabel, worldList, type Fav,
+  favIds, favOf, favsDoc, loadFavs, removeFav, resolveFavs, toggleFav, unresolved, type Fav,
 } from '../../src/ui/favs';
 
 const places: Places = {
@@ -55,13 +55,5 @@ describe('favourites (Ruling 47)', () => {
     expect(next).toEqual([{ id: 'x', name: 'Xtra', place: 0, placeName: 'Wien', cc: 'AT' }, fav('a', 1), unresolved('y')]);
     expect(resolveFavs(next, [row('z', 0)], places)).toBeNull();
     expect(resolveFavs([fav('a', 1)], [row('a', 1)], places)).toBeNull();
-  });
-
-  it('labels rows "Name — Place, CC" and keeps the given order', () => {
-    expect(worldLabel(fav('a', 1, 'Radio Eins'))).toBe('Radio Eins — Berlin, DE');
-    expect(worldLabel(unresolved('x'))).toBe('Saved station · place unknown');
-    const l = worldList([fav('b', 1), fav('a', 0)]);
-    expect(l.rows.map(r => [r.id, r.place, r.name])).toEqual([['b', 1, 'B — Berlin, DE'], ['a', 0, 'A — Wien, AT']]);
-    expect(l.sel).toBe(0);
   });
 });

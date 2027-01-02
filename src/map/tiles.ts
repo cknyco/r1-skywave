@@ -130,7 +130,7 @@ export class TileLayer {
   }
 
   /**
-   * Ruling 46: requests the tiles of a view before it shows (a flight's landing, the wheel's next places): at most `cap`
+   * Ruling 46: requests the tiles of a view before it shows (a flight's landing): at most `cap`
    * tiles not cached yet, nearest the view's centre first. Returns how many it requested.
    */
   prefetch(cam: Cam, w: number, h: number, s = 1, cap = 16): number {

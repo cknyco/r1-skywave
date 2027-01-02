@@ -1,9 +1,8 @@
-// Ruling 47: favourites with what the worldwide list needs to show and play them ("Name — Place, CC") without loading
+// Favourites with what the worldwide list needs to show and play them (name, place, country) without loading
 // every country's stations. Stored under a new key, 'favs2' = { v: 2, items }, newest first. The app before P3 kept
 // bare station ids under 'favs'; those are carried over as unresolved entries and filled in as soon as a country chunk
 // that holds them loads (DataStore.onRows), since an id alone says nothing about its country. None is dropped.
 import type { Places, StationRow } from '../data/store';
-import { ListModel } from './list';
 
 /**
  * One favourite, or one row of a worldwide list (the new stations have the same fields). `place` is -1 and `name` ''
@@ -80,14 +79,3 @@ export const removeFav = (favs: Fav[], id: string): Fav[] => favs.filter(f => f.
 export const favIds = (favs: Fav[]): Set<string> => new Set(favs.map(f => f.id));
 
 export const favsDoc = (favs: Fav[]): FavsDoc => ({ v: 2, items: favs });
-
-/** "Name — Place, CC"; a carried-over id not resolved yet has neither. */
-export function worldLabel(f: Fav): string {
-  if (!f.name) return 'Saved station · place unknown';
-  return f.placeName ? `${f.name} — ${f.placeName}, ${f.cc}` : f.name;
-}
-
-/** A worldwide list (favourites, new stations) in the given order, the first row selected; each row's name is its label. */
-export function worldList(items: Fav[]): ListModel {
-  return new ListModel(items.map(f => ({ place: f.place, id: f.id, name: worldLabel(f), url: '', codec: '', bitrate: 0, tags: [] })), new Set());
-}

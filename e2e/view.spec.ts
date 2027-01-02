@@ -432,27 +432,26 @@ test('two places a few px apart: the map rests after one glide', async ({ page }
   }
 });
 
-// The finding's user path: near Mannheim at zoom 7 the map glides onto Ludwigshafen; zoomed out to 5 there, Mannheim
-// absorbs their neighbours and is caught. A zoom ends the one-glide rest, so Mannheim glides into the ring.
-test('after a glide, a zoom lets the place it catches glide in', async ({ page }) => {
+// Zooming is for looking: the place in the ring stays, with its station, however its neighbours cluster on the way.
+test('zooming never changes the place in the ring', async ({ page }) => {
   await open(page);
   await settled(page);
-  const on = (name: string) => page.evaluate(name => {
-    const v = (window as any).__view, p = v.places, i = p.name.indexOf(name);
-    return Math.abs(v.cam.lon - p.lon[i]) < 1e-6 && Math.abs(v.cam.lat - p.lat[i]) < 1e-6;
-  }, name);
-  await page.evaluate(() => {
-    const v = (window as any).__view, p = v.places, i = p.name.indexOf('Mannheim');
-    v.cam = { lon: p.lon[i] + 0.01, lat: p.lat[i], z: 7 };
-    v.panBy(3, 2);
-  });
+  await page.evaluate(() => (window as any).__view.panBy(10, 6));   // dragged a little: the ring picks, and the place glides back into it
   await frames(page, 2);
   await settled(page);
-  expect(await on('Ludwigshafen am Rhein')).toBe(true);
-  await page.evaluate(() => (window as any).__view.zoomBy(-2));
-  await expect.poll(() => on('Mannheim'), { timeout: 3000 }).toBe(true);
-  await settled(page);
-  expect(await page.evaluate(() => (window as any).__view.cam.z)).toBe(5);
+  const at = () => page.evaluate(() => { const v = (window as any).__view; return { place: v.current as number, z: v.cam.z as number }; });
+  const { place } = await at();
+  for (const dz of [-2, -2, 3, 2]) {
+    await page.evaluate(dz => (window as any).__view.zoomBy(dz), dz);
+    await settled(page);
+    expect((await at()).place).toBe(place);
+  }
+  for (const dz of [-0.7, -3, 1.4, 2]) {
+    await page.evaluate(dz => (window as any).__view.zoomLive(dz), dz);
+    await page.waitForTimeout(100);
+    await settled(page);
+    expect((await at()).place).toBe(place);
+  }
 });
 
 // Ruling 46: a tile that has not loaded shows the globe's imagery (reprojected), never the black ground.

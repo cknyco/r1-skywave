@@ -172,25 +172,17 @@ test('?globe=gl: a late WebView resize keeps the WebGL globe full-size and the s
   expect(gold(at(await shot(page), 120, 146))).toBe(true);
 });
 
-/** The app at `query`, past the gate with ⓘ bound; streams are faked, so nothing plays. */
+/** The app at `query`, past the gate; streams are faked, so nothing plays. */
 async function tunedIn(page: Page, query: string): Promise<void> {
   await fakeStreams(page);
   await tuneIn(page, query);
-  await page.waitForFunction(() => (window as any).__app);   // set by boot just before start() binds ⓘ
+  await page.waitForFunction(() => (window as any).__app);
 }
 
-/** About's globe line as shown: ⓘ opens About, its log's first line is read, a tap closes it again. */
-async function shown(page: Page): Promise<string> {
-  const about = page.locator('#about');
-  await page.click('#binfo');
-  await expect(about).toBeVisible();
-  const text = (await about.locator('.diag p').first().textContent()) ?? '';
-  await page.click('#about');
-  await expect(about).toBeHidden();
-  return text;
-}
+/** About's globe line (e2e/app.spec.ts checks that About shows it). */
+const shown = (page: Page) => page.evaluate(() => (window as any).__app.globe() as string);
 
-/** About's globe line without the frame time it adds once the globe has drawn (", frames 9.4 ms"). */
+/** The same without the frame time it adds once the globe has drawn (", frames 9.4 ms"). */
 const line = async (page: Page) => (await shown(page)).replace(/, frames \d+\.\d ms$/, '');
 
 /** The line once the choice is made (it reads 'globe: starting' until then). */
@@ -226,8 +218,8 @@ test('?globe=2d: "globe: Canvas 2D, forced", the Canvas 2D globe draws and #glob
   expect(await canvas2d(page)).toBe(true);
 });
 
-// Findings A5/B5: About also gives the median time of the last globe frames, so a photo of it shows whether the globe
-// the r1 uses (the Canvas 2D fallback above all) is smooth there.
+// Findings A5/B5: About also gives the median time of the last globe frames, so it tells whether the globe
+// a phone uses is smooth there.
 for (const mode of ['2d', 'gl'] as const) {
   test(`?globe=${mode}: once the globe has drawn, About adds its median frame time (", frames x.x ms")`, async ({ page }) => {
     if (mode === 'gl') await needWebGl(page);

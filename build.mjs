@@ -4,8 +4,7 @@ import { createHash } from 'node:crypto';
 
 const serve = process.argv.includes('--serve');
 const out = serve ? 'dist-dev' : 'dist';   // the dev server never clobbers the release build
-const QR_LIB = 'node_modules/qrcode-generator/qrcode.js';   // the probe's QR encoder, served next to it (no CDN)
-const TARGET = 'chrome101';
+const TARGET = ['chrome101', 'safari15'];
 
 /** The CSS that app.js embeds as text, minified (comments and whitespace out) in release and dev builds alike. */
 const minCss = {
@@ -21,7 +20,7 @@ const minCss = {
 // Files built as ES modules of their own next to app.js, which imports them by URL when it needs them
 // (src/platform/lazy.ts): [the define app.js reads the URL from, the source, the output file].
 const LAZY = [
-  ['__CITIES_JS__', 'src/voice/cities.ts', 'cities.js'],   // the voice city list, loaded from the first voice hold
+  ['__CITIES_JS__', 'src/search/cities.ts', 'cities.js'],   // the search's big cities, loaded when it opens
   ['__GL_JS__', 'src/map/gl/globe-gl.ts', 'globe-gl.js'],   // the WebGL globe, loaded where WebGL exists
 ];
 
@@ -64,11 +63,6 @@ const options = {
 function copyStatic(appSrc) {
   mkdirSync(out, { recursive: true });
   if (existsSync('public')) cpSync('public', out, { recursive: true });
-  if (existsSync('probe')) {
-    if (!existsSync(QR_LIB)) throw new Error(`${QR_LIB} is missing: run pnpm install`);
-    cpSync('probe', `${out}/probe`, { recursive: true });
-    cpSync(QR_LIB, `${out}/probe/qrcode.js`);
-  }
   if (serve && existsSync('dev')) cpSync('dev', `${out}/dev`, { recursive: true, filter: f => !f.endsWith('.ts') });
   writeFileSync(`${out}/index.html`, readFileSync('index.html', 'utf8').replace('__APP_JS__', appSrc));
 }
@@ -84,7 +78,6 @@ if (serve) {
   }
   const { port } = await ctx.serve({ servedir: out, port: 8240 });
   console.log(`app:     http://localhost:${port}/`);
-  console.log(`harness: http://localhost:${port}/dev/harness.html`);
   console.log(`view:    http://localhost:${port}/dev/view.html`);
 } else {
   await esbuild.build({ ...options, minify: true });

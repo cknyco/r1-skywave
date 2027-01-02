@@ -12,7 +12,7 @@ import { MARGIN, type ScreenDot } from './lod';
 import { pickAtCenter } from './pick';
 import { fetchTiles, type TileLayer } from './tiles';
 
-/** CSS size of the view: its container (the r1 WebView gives 240×292, Ruling 19), else the window. */
+/** CSS size of the view: its container, else the window. */
 export function viewSize(canvas: HTMLCanvasElement): { w: number; h: number } {
   const host = canvas.parentElement;
   return { w: host?.clientWidth || window.innerWidth, h: host?.clientHeight || window.innerHeight };
@@ -31,7 +31,7 @@ export class MapView {
   onFrame: (globe: boolean) => void = () => {};   // after every frame; the app shows the tile attribution over tiles only
   readonly glow: ImageData;   // look A's light, made once; drawLights draws it from `sprite`, the WebGL globe uploads it
   gl: GlGlobe | null = null;  // the WebGL globe, drawn on its own canvas below GLOBE_BELOW_ZOOM instead of `globe` while gl.ok
-  private sticky = false;   // a wheel or voice selection stays selected until the user drags
+  private sticky = false;   // a chosen place (a tap, a list, the search, next/previous) stays selected until the user drags
   private held = false;     // a finger is on the map: no glide starts
   private glided = false;   // the last flight was a glide: no other glide until a drag, a zoom or letting go
   private flight: Flight | null = null;
@@ -69,7 +69,7 @@ export class MapView {
 
   /**
    * Sizes the canvas, the globe and its buffer to a w×h CSS-pixel view and redraws. The app calls it again when the
-   * WebView reports another size after boot (M3 minor: the r1 may settle its innerHeight late).
+   * window changes: a turned phone, a browser bar that comes or goes.
    */
   resize(w: number, h: number): void {
     if (w === this.w && h === this.h) return;
@@ -139,8 +139,8 @@ export class MapView {
     this.wake();
   }
 
-  /** Explicit selection (wheel, voice): tune at once, fly there (to zoom z), never let clustering or picking override it. */
-  select(place: number, z = this.cam.z): void {
+  /** Explicit selection (a tap, a list, the search, next/previous): tune at once, fly there (to zoom z), never let clustering or picking override it. */
+  select(place: number, z = this.targetZ): void {
     this.current = place;
     this.sticky = true;
     this.onPick(place);
@@ -149,7 +149,7 @@ export class MapView {
 
   /**
    * True while a finger is on the map. Putting it down ends a running flight at once (a glide, a zoom), except the
-   * flight of a wheel or voice selection, which still ends only on the first panBy; letting go lets the map rest, so a
+   * flight of an explicit selection, which still ends only on the first panBy; letting go lets the map rest, so a
    * caught place glides into the ring (once more after a glide, too).
    */
   hold(on: boolean): void {
@@ -170,8 +170,37 @@ export class MapView {
     this.wake();
   }
 
+  /**
+   * Where the map is, or is flying to: what a zoom keeps. With the current place there, that place stays selected, so
+   * zooming never changes the station; after a drag to nowhere the ring may still pick.
+   */
+  private aim(): Cam {
+    const at = this.flight ? this.flight.to : this.cam, c = this.current;
+    if (c >= 0 && atPlace(at, this.places.lon[c], this.places.lat[c])) this.sticky = true;
+    return at;
+  }
+
+  /** Zooms by dz levels at once around the ring: a pinch or the mouse wheel. A flight goes on, to that zoom. */
+  zoomLive(dz: number): void {
+    const at = this.aim(), to = { ...at, z: Math.max(Math.min(ZOOM_MIN, at.z), Math.min(ZOOM_MAX, at.z + dz)) };
+    if (this.flight) this.flight = { ...this.flight, to }; else this.cam = to;
+    this.glided = false;
+    this.wake();
+  }
+
+  /** The place of the golden light nearest to x, y (CSS px in the view) within r px; -1 for none. */
+  placeAt(x: number, y: number, r: number): number {
+    let best = -1, bestD = r;
+    for (const d of this.dots) {
+      const dist = Math.hypot(d.x - x, d.y - y);
+      if (dist <= bestD) { best = d.i; bestD = dist; }
+    }
+    return best;
+  }
+
   zoomBy(dz: number): void {
-    this.flyTo(this.cam.lon, this.cam.lat, this.cam.z + dz);
+    const at = this.aim();
+    this.flyTo(at.lon, at.lat, at.z + dz);
   }
 
   private frame = (now: number): void => {

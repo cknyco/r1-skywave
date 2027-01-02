@@ -2,29 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=240, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skywave</title>
+<meta name="description" content="Live radio from places around the world, on a glowing globe.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06080d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <!-- Until app.js brings the stylesheet: the app's dark background and nothing else, never bare default buttons. -->
 <style>html,body{margin:0;background:#06080d}#app{visibility:hidden}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.700l5.900-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6v12l-9-6z" fill="currentColor"/><path d="M6 6v12"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6v12l9-6z" fill="currentColor"/><path d="M18 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></symbol>
+</svg>
 <div id="app">
   <canvas id="map"></canvas>
   <canvas id="globe" hidden></canvas>
   <div id="ring"></div>
-  <div id="status"></div>
   <div id="attr" hidden></div>
-  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
-  <div id="lists"><button id="bnew" aria-label="New stations worldwide">★</button><button id="bfav" aria-label="My favourites">♥</button></div>
-  <div id="tools">
-    <button id="bfly" aria-label="Fly: the wheel moves between places" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="rotate(45 12 12)" d="M12 2c.8 0 1.4.7 1.4 1.6V9l8.1 4.6v2.1l-8.1-2.4v5l2.3 1.7V22L12 21l-3.7 1V20l2.3-1.7v-5l-8.1 2.4v-2.1L10.6 9V3.6c0-.9.6-1.6 1.4-1.6z"/></svg></button>
-    <button id="binfo" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/><path fill="currentColor" d="M10.9 10.4h2.2v7h-2.2z"/></svg></button>
+  <section id="sheet" hidden>
+    <h1></h1>
+    <div class="rows"></div>
+    <div class="about"></div>
+  </section>
+  <form id="top" role="search">
+    <label><svg><use href="#i-search"/></svg><input id="q" type="text" placeholder="City or country" aria-label="Search a city or country" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+    <button type="button" id="bnew" aria-label="New stations worldwide"><svg><use href="#i-star"/></svg></button>
+    <button type="button" id="bfav" aria-label="My favourites"><svg class="on"><use href="#i-heart"/></svg></button>
+    <button type="button" id="binfo" aria-label="About"><svg><use href="#i-info"/></svg></button>
+    <button type="button" id="bclose" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </form>
+  <div id="strip">
+    <button type="button" id="now"><span class="name"></span><span class="where"></span></button>
+    <div class="keys">
+      <button type="button" id="blist" aria-label="Stations of this place"><svg><use href="#i-list"/></svg></button>
+      <button type="button" id="bprev" aria-label="Previous station"><svg><use href="#i-prev"/></svg></button>
+      <button type="button" id="bplay" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button type="button" id="bnext" aria-label="Next station"><svg><use href="#i-next"/></svg></button>
+      <button type="button" id="bheart" aria-label="Favourite" aria-pressed="false"><svg><use href="#i-heart"/></svg></button>
+    </div>
   </div>
-  <div id="vol" hidden><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><div class="bar"><div class="fill"></div></div><div class="pct"></div></div><div class="note"></div></div>
-  <div id="strip"><div class="name"></div><div class="where"></div></div>
-  <div id="list" hidden><div class="title"></div><div class="rows"></div><div class="hint"></div></div>
-  <div id="about" hidden></div>
-  <div id="gate"><button id="start">Tap to tune in</button><div class="hint"></div></div>
+  <div id="gate"><button id="start">Tap to tune in</button></div>
 </div>
 <script src="__APP_JS__"></script>
 </body>

@@ -2,7 +2,7 @@ import type { APIRequestContext } from '@playwright/test';
 import { ZOOM_DEFAULT } from '../src/config';
 import { project } from '../src/geo/mercator';
 import { dotRadius } from '../src/map/lod';
-import { fold } from '../src/voice/fold';
+import { fold } from '../src/search/fold';
 
 /** A one-station place inside a big city's dot at the landing zoom, with its playable station (smallPlaces). */
 export interface SmallPlace {

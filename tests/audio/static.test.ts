@@ -23,8 +23,8 @@ function fakeContext() {
   return { AC: FakeContext as unknown as typeof AudioContext, targets, sources };
 }
 
-describe('tuning static (Ruling 49: it follows the volume)', () => {
-  it('plays at STATIC_GAIN at full volume', () => {
+describe('tuning static', () => {
+  it('plays at STATIC_GAIN and fades out', () => {
     const f = fakeContext();
     const s = createStatic(f.AC);
     s.start();
@@ -35,29 +35,8 @@ describe('tuning static (Ruling 49: it follows the volume)', () => {
     expect(f.sources[0].stopped).toBe(true);
   });
 
-  it('starts at the volume set before it, proportionally', () => {
-    const f = fakeContext();
-    const s = createStatic(f.AC);
-    s.level(0.6);
-    expect(f.targets).toEqual([]);   // silent until a station connects
-    s.start();
-    expect(f.targets[0]).toBeCloseTo(STATIC_GAIN * 0.6, 10);
-  });
-
-  it('follows a volume change while it plays, and is silent at 0', () => {
-    const f = fakeContext();
-    const s = createStatic(f.AC);
-    s.start();
-    s.level(0.25);
-    expect(f.targets[f.targets.length - 1]).toBeCloseTo(STATIC_GAIN * 0.25, 10);
-    s.level(0);
-    expect(f.targets[f.targets.length - 1]).toBe(0);
-    s.level(3);   // clamped
-    expect(f.targets[f.targets.length - 1]).toBeCloseTo(STATIC_GAIN, 10);
-  });
-
   it('without Web Audio it is a silent stand-in', () => {
     const s = createStatic(undefined);
-    expect(() => { s.level(0.5); s.start(); s.stop(); }).not.toThrow();
+    expect(() => { s.start(); s.stop(); }).not.toThrow();
   });
 });

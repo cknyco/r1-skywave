@@ -113,7 +113,7 @@ describe('CityPlacer (Ruling 51)', () => {
     expect(city('DE', state)).toBe('no state');
   });
 
-  it('folds case, accents and punctuation as the voice matcher does', () => {
+  it('folds case, accents and punctuation as the search does', () => {
     expect(city('JP', ' TOKYO ')).toBe('Tokyo JP');
     expect(city('CN', 'beijing.')).toBe('Beijing CN');
     expect(city('CA', 'Québec')).toBe('region');

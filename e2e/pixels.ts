@@ -22,7 +22,7 @@ export async function needWebGl(page: Page): Promise<void> {
 /** Hides everything drawn over the map (gate, ring, strip, buttons…), so a screenshot shows the map alone. */
 export async function bare(page: Page): Promise<void> {
   await page.addStyleTag({
-    content: '#gate,#ring,#status,#attr,#zoom,#lists,#tools,#vol,#strip{visibility:hidden!important}',
+    content: '#gate,#ring,#attr,#top,#strip{visibility:hidden!important}',
   });
 }
 

@@ -1,5 +1,5 @@
-// Text folding for the voice matcher (src/voice/match.ts, Ruling 44): one function, so place names, city names,
-// country names and transcripts are compared the same way.
+// Text folding for the place search (./search.ts): one function, so place names, city names,
+// country names and what is typed are compared the same way.
 
 // Letters that NFD leaves whole, and "&".
 const LETTER: Record<string, string> = { ß: 'ss', ø: 'o', æ: 'ae', œ: 'oe', ł: 'l', đ: 'd', ı: 'i', þ: 'th', ð: 'd', '&': ' and ' };

@@ -1,7 +1,7 @@
 // Ruling 51 (user choice "only if their city is known"): Radio Browser lists about 27,000 working https stations
 // without coordinates. Their free-text `state` often names a city ("Tokyo", "Beijing", "Madrid"). Such a station is
 // placed at that city, a GeoNames cities15000 city of the same country whose name or ASCII name folds (case, accents,
-// punctuation, as the voice matcher folds) to the same words; the most populous one when several do. Every other
+// punctuation, as the search folds) to the same words; the most populous one when several do. Every other
 // station without coordinates stays off the map.
 //
 // A state is often a region, not a city, and some regions share their name with their capital: "São Paulo" is the
@@ -11,7 +11,7 @@
 // pass; São Paulo .29, Rio de Janeiro .40, Quebec .07, Chihuahua .30 and Jilin .14 do not; and Washington (DC, not
 // the state), Oregon (a town in Ohio) and Buenos Aires (the capital district, not the province) lie outside the region
 // of their name.
-import { fold } from '../../src/voice/fold';
+import { fold } from '../../src/search/fold';
 import type { GeoCity } from './gazetteer';
 
 /** One line of GeoNames admin1CodesASCII.txt: "JP.40", "Tokyo", "Tokyo". */

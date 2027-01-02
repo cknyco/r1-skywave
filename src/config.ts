@@ -1,12 +1,9 @@
-export const LONG_PRESS_MS = 600;       // desktop fallback only; the device sends longPressStart itself
-export const GATE_TRY_MS = 150;         // a side click at the gate: how long play() may stay pending before it counts as allowed
-export const CITIES_WAIT_MS = 2000;     // a transcript waits this long for the voice city list (cities.js) still loading
-export const SETTLE_MS = 700;           // wheel rest before tuning
+export const SETTLE_MS = 700;           // the map's rest before tuning
 export const CONNECT_TIMEOUT_MS = 12000;
-// Where the start's dive lands, and the nearest a voice or worldwide-list jump lands (src/main.ts). Zoom 5, the user's
-// choice on the r1 (2026-10-18, after comparing 5, 6 and 7: "not so close"): the place sits among its region's lights.
-// At 5 the ring catches and ✈ steps places of 2 stations or more (minCountForZoom); one "+" shows the rest. ?z= still
-// sets it, for comparisons on the device (src/app/intro.ts).
+// Where the start's dive lands, and the nearest a jump from the search or a worldwide list lands (src/main.ts). Zoom 5,
+// the user's choice (2026-10-18, after comparing 5, 6 and 7: "not so close"): the place sits among its region's lights.
+// At 5 the ring catches places of 2 stations or more (minCountForZoom); closer shows the rest. ?z= sets it for a
+// comparison (src/app/intro.ts).
 export const ZOOM_DEFAULT = 5;
 export const ZOOM_MIN = 1.4;            // the farthest the user zooms out (the start's whole globe may be farther, below)
 // The start (the user's r1 test, 2026-10-18: a first-time user did not see that the map is a globe): right after the
@@ -54,19 +51,7 @@ export const GL_PROBE_FRAMES = 5;      // after one untimed warm-up frame
 export const GL_PROBE_Z = 3.5;
 export const RING_COLOR = '#FFFFFF';
 export const TEXTURE_URL = 'img/earth-2048.jpg';
-// Ruling 46: tile prefetch. A flight requests its landing view at the start (at most LANDING_PREFETCH tiles); once the
-// map has rested PREFETCH_DELAY_MS on a place, the wheel's next and previous places get at most NEIGHBOUR_PREFETCH each.
+// A flight requests its landing view at the start: at most LANDING_PREFETCH tiles.
 export const LANDING_PREFETCH = 16;
-export const NEIGHBOUR_PREFETCH = 10;
-export const PREFETCH_DELAY_MS = 1500;
-// Ruling 49: the wheel is the volume, 5 % per wheel event, 0–100 % of the r1's own volume, shown for VOLUME_SHOW_MS.
-// ✈ switches it to places; fly mode ends FLY_MS after the tap or the last wheel step, counted only while the map rests.
-// FLY_MS is 30 s, the user's decision of 2026-11-08 (it was 3 s): the r1's wheel log showed every step in fly mode going
-// to places and fly mode ending exactly 3 s after the last landing, so landing, listening a moment and turning on
-// turned the volume instead. A second ✈ tap, a list, About or a voice hold still end it at once.
-export const VOLUME_STEP = 5;
-export const VOLUME_SHOW_MS = 1500;
-export const VOLUME_SAVE_MS = 400;      // the volume is saved once the wheel has rested this long
-export const FLY_MS = 30000;
 // Runtime Radio Browser server. The build discovers servers via /json/servers; on 2026-09-25 de1 was the only one.
 export const RB_BASE = 'https://de1.api.radio-browser.info';
